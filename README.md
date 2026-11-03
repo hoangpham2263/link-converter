@@ -1,35 +1,35 @@
 # Link Converter
 
-Chuyển link sản phẩm Shopee thành link affiliate.
+Convert Shopee product links into affiliate links.
 
 **Website:** https://hoangpham.is-a.dev/link-converter/
 
-## Tính năng
+## Features
 
-- Nhận mọi dạng link Shopee: link sản phẩm, link rút gọn (`s.shopee.vn/…`, `shp.ee/…`), link đã gắn affiliate.
-- Làm sạch link: gỡ link affiliate cũ, bỏ tham số theo dõi, giữ phân loại sản phẩm (`variant`, `extraParams`, `rModelId`).
-- Nhiều tài khoản: mỗi tài khoản có trang đổi link riêng (`/link-converter/<ten-tai-khoan>`).
-- Đổi nhiều link một lần, sao chép từng link hoặc tất cả.
+- Accepts every Shopee link format: product links, short links (`s.shopee.vn/…`, `shp.ee/…`) and links that already carry an affiliate tag.
+- Cleans links: removes old affiliate tags and tracking parameters, keeps the product variation (`variant`, `extraParams`, `rModelId`).
+- Multiple accounts: each account has its own conversion page (`/link-converter/<account-name>`).
+- Convert many links at once, then copy one link or all of them.
 
-## Cấu trúc
+## Structure
 
-| File | Vai trò |
+| File | Purpose |
 |---|---|
-| `index.html`, `app.js`, `style.css` | Trang quản lý tài khoản và trang đổi link (chạy trên trình duyệt) |
-| `shopee.js` | Đọc và làm sạch link Shopee |
-| `accounts.json` | Danh sách tài khoản (tên → Affiliate ID) |
-| `404.html` | Bản sao `index.html` để đường dẫn `/link-converter/<tên>` chạy trên GitHub Pages |
-| `worker/` | Cloudflare Worker mở link rút gọn để lấy link sản phẩm |
+| `index.html`, `app.js`, `style.css` | Account management page and conversion page (run in the browser) |
+| `shopee.js` | Reads and cleans Shopee links |
+| `accounts.json` | Account list (name → Affiliate ID) |
+| `404.html` | Copy of `index.html` so `/link-converter/<name>` paths work on GitHub Pages |
+| `worker/` | Cloudflare Worker that opens short links to get the product link |
 
-## Triển khai
+## Deployment
 
-- Trang: GitHub Pages (nhánh `main`).
+- Site: GitHub Pages (`main` branch).
 - Worker:
 
 ```bash
 cd worker && npx wrangler deploy
 ```
 
-## Công nghệ
+## Tech stack
 
-HTML, CSS, JavaScript thuần · GitHub Pages · Cloudflare Workers
+Plain HTML, CSS and JavaScript · GitHub Pages · Cloudflare Workers
